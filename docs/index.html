@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Research Assistant: Checklist &amp; To-Dos</title>
+<meta name="claude:search" content="Interactive checklist and to-do list for the AI Research Assistant project, covering repository and pipeline setup, backend and React frontend phases, and testing. Progress is saved in the browser.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#fafaf9;--fg:#1c1917;--muted:#78716c;--card:#ffffff;--border:#e7e5e4;--accent:#2563eb;--code:#f5f5f4;color-scheme:light}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#0c0a09;--fg:#f5f5f4;--muted:#a8a29e;--card:#1c1917;--border:#292524;--accent:#60a5fa;--code:#292524;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0c0a09;--fg:#f5f5f4;--muted:#a8a29e;--card:#1c1917;--border:#292524;--accent:#60a5fa;--code:#292524;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 60px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px 64px}
+.progress{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:12px 0;z-index:5;
+border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
+.pbar{flex:1;height:8px;background:var(--border);border-radius:999px;overflow:hidden}
+#bar{height:100%;width:0;background:var(--accent);transition:width .2s}
+#count{font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap;font-size:.9rem}
+h1{font-size:1.6rem;margin:28px 0 12px}
+h2{font-size:1.2rem;margin:32px 0 8px;padding-top:12px;border-top:1px solid var(--border);display:flex;align-items:center;gap:8px}
+h3{font-size:1rem;margin:20px 0 6px;color:var(--muted)}
+.badge{margin-left:auto;font-size:.8rem;color:var(--muted);font-weight:500;font-variant-numeric:tabular-nums}
+ul.tasks{list-style:none;padding:0;margin:0}
+ul.tasks li{padding:6px 8px;border-radius:8px}
+ul.tasks li:hover{background:var(--card)}
+label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+input[type=checkbox]{margin:4px 0 0;width:16px;height:16px;accent-color:var(--accent);flex:none;cursor:pointer}
+input:checked + span{color:var(--muted);text-decoration:line-through}
+code{background:var(--code);padding:1px 5px;border-radius:5px;font-size:.9em}
+.tablewrap{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--card)}
+p{margin:8px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="progress"><div class="pbar"><div id="bar"></div></div><span id="count"></span></div>
+<h1>Answreing Books : Checklist &amp; To-Dos</h1>
+<div class="tablewrap"><table>
+<tr><th>Backend</th><th>Frontend</th></tr>
+<tr><td><code>Kotlin</code> <code>Spring Boot 4</code> <code>Spring AI 2</code> <code>PostgreSQL + pgvector</code> <code>OpenAI</code> <code>Backblaze B2</code> <code>Docker</code></td><td><code>React</code> <code>rspack</code> <code>TypeScript</code></td></tr>
+</table></div>
+<section data-section><h2>Decisions to make first <span class="badge"></span></h2>
+<ul class="tasks">
+<li><label><input type="checkbox" data-key="Token storage: httpOnly cookie, in-memory, or localStorage (recommended: httpOnly cookie)"><span>Token storage: httpOnly cookie, in-memory, or localStorage (recommended: httpOnly cookie)</span></label></li>
+<li><label><input type="checkbox" data-key="Styling: Tailwind CSS" checked><span>Styling: Tailwind CSS</span></label></li>
+<li><label><input type="checkbox" data-key="Ingestion status: polling (simpler) or Server-Sent Events (live updates)"><span>Ingestion status: polling (simpler) or Server-Sent Events (live updates)</span></label></li>
+<li><label><input type="checkbox" data-key="Chat history limit: how many past messages go into the token budget"><span>Chat history limit: how many past messages go into the token budget</span></label></li>
+<li><label><input type="checkbox" data-key="Refusal threshold: the minimum similarity score that counts as &quot;evidence&quot;"><span>Refusal threshold: the minimum similarity score that counts as &quot;evidence&quot;</span></label></li>
+<li><label><input type="checkbox" data-key="Max PDF size and page count"><span>Max PDF size and page count</span></label></li>
+</ul>
+</section>
+<section data-section><h2>Phase 0: Repository, Setup and Pipeline <span class="badge"></span></h2>
+<h3>Repository</h3>
+<ul class="tasks">
+<li><label><input type="checkbox" data-key="Create the GitHub repository `Answering-Books` (private until the first release)" checked><span>Create the GitHub repository <code>Answering-Books</code> (private until the first release)</span></label></li>
+<li><label><input type="checkbox" data-key="Use a monorepo layout: `backend/` (Kotlin), `frontend/` (React), `docs/`, and `docker-compose.yml` at the root" checked><span>Use a monorepo layout: <code>backend/</code> (Kotlin), <code>frontend/</code> (React), <code>docs/</code>, and <code>docker-compose.yml</code> at the root</span></label></li>
+<li><label><input type="checkbox" data-key="Add `.gitignore` for Gradle, Node, IDE files, build output, and `.env` files" checked><span>Add <code>.gitignore</code> for Gradle, Node, IDE files, build output, and <code>.env</code> files</span></label></li>
+<li><label><input type="checkbox" data-key="Add `.env.example` with placeholder values for every required variable"><span>Add <code>.env.example</code> with placeholder values for every required variable</span></label></li>
+<li><label><input type="checkbox" data-key="Add `.editorconfig` for consistent indentation and line endings"><span>Add <code>.editorconfig</code> for consistent indentation and line endings</span></label></li>
+<li><label><input type="checkbox" data-key="Add a pull request template and issue templates"><span>Add a pull request template and issue templates</span></label></li>
+</ul>
+<h3>Branches and Review</h3>
+<ul class="tasks">
+<li><label><input type="checkbox" data-key="Protect `main`: require pull requests, at least one review, and passing CI before merge" checked><span>Protect <code>main</code>: require pull requests, at least one review, and passing CI before merge</span></label></li>
+<li><label><input type="checkbox" data-key="Block force pushes and branch deletion on `main`" checked><span>Block force pushes and branch deletion on <code>main</code></span></label></li>
+<li><label><input type="checkbox" data-key="Set the branch naming pattern (`feature/…`, `fix/…`, `chore/…`)"><span>Set the branch naming pattern (<code>feature/…</code>, <code>fix/…</code>, <code>chore/…</code>)</span></label></li>
+<li><label><input type="checkbox" data-key="Enable &quot;delete branch after merge&quot;"><span>Enable &quot;delete branch after merge&quot;</span></label></li>
+</ul>
+<h3>Code Quality Tools</h3>
+<ul class="tasks">
+<li><label><input type="checkbox" data-key="Backend: configure ktlint or detekt, and run them in the build"><span>Backend: configure ktlint or detekt, and run them in the build</span></label></li>
+<li><label><input type="checkbox" data-key="Frontend: configure TypeScript in strict mode, ESLint, and Prettier"><span>Frontend: configure TypeScript in strict mode, ESLint, and Prettier</span></label></li>
+<li><label><input type="checkbox" data-key="Add pre-commit hooks (for example, lefthook or husky) that run formatting and lint on changed files"><span>Add pre-commit hooks (for example, lefthook or husky) that run formatting and lint on changed files</span></label></li>
+<li><label><input type="checkbox" data-key="Add npm and Gradle scripts that run the same checks locally as CI"><span>Add npm and Gradle scripts that run the same checks locally as CI</span></label></li>
+</ul>
+<h3>Secrets and Security</h3>
+<ul class="tasks">
+<li><label><input type="checkbox" data-key="Confirm no secrets are committed, and add a secret-scanning check (GitHub secret scanning or gitleaks)"><span>Confirm no secrets are committed, and add a secret-scanning check (GitHub secret scanning or gitleaks)</span></label></li>
+<li><label><input type="checkbox" data-key="Store the OpenAI key, Backblaze keys, and JWT secret in GitHub Actions secrets, not in the repo"><span>Store the OpenAI key, Backblaze keys, and JWT secret in GitHub Actions secrets, not in the repo</span></label></li>
+<li><label><input type="checkbox" data-key="Enable Dependabot or Renovate for Gradle, npm, Docker, and GitHub Actions updates"><span>Enable Dependabot or Renovate for Gradle, npm, Docker, and GitHub Actions updates</span></label></li>
+<li><label><input type="checkbox" data-key="Enable CodeQL analysis for Kotlin and JavaScript/TypeScript"><span>Enable CodeQL analysis for Kotlin and JavaScript/TypeScript</span></label></li>
+<li><label><input type="checkbox" data-key="Run dependency audits in CI (`npm audit` and a Gradle dependency check)"><span>Run dependency audits in CI (<code>npm audit</code> and a Gradle dependency check)</span></label></li>
+</ul>
+<h3>Continuous Integration (GitHub Actions)</h3>
+<ul class="tasks">
+<li><label><input type="checkbox" data-key="Backend job: set up JDK 21, run `./gradlew build` with tests, and cache Gradle" checked><span>Backend job: set up JDK 21, run <code>./gradlew build</code> with tests, and cache Gradle</span></label></li>
+<li><label><input type="checkbox" data-key="Backend tests: start a pgvector service container for integration tests"><span>Backend tests: start a pgvector service container for integration tests</span></label></li>
+<li><label><input type="checkbox" data-key="Frontend job: install with the lockfile, then run typecheck, lint, tests, and the Rspack production build, and cache npm"><span>Frontend job: install with the lockfile, then run typecheck, lint, tests, and the Rspack production build, and cache npm</span></label></li>
+<li><label><input type="checkbox" data-key="Docker job: build the backend and frontend images to confirm they build"><span>Docker job: build the backend and frontend images to confirm they build</span></label></li>
+<li><label><input type="checkbox" data-key="Run CI on every pull request and on every push to `main`" checked><span>Run CI on every pull request and on every push to <code>main</code></span></label></li>
+<li><label><input type="checkbox" data-key="Add CI status badges to the project README"><span>Add CI status badges to the project README</span></label></li>
+</ul>
+<h3>Delivery Pipeline</h3>
+<ul class="tasks">
+<li><label><input type="checkbox" data-key="On merge to `main`, build and push Docker images to GitHub Container Registry, tagged with the commit SHA"><span>On merge to <code>main</code>, build and push Docker images to GitHub Container Registry, tagged with the commit SHA</span></label></li>
+<li><label><input type="checkbox" data-key="Create GitHub environments: `development`, `staging`, and `production`, each with its own secrets"><span>Create GitHub environments: <code>development</code>, <code>staging</code>, and <code>production</code>, each with its own secrets</span></label></li>
+<li><label><input type="checkbox" data-key="Require manual approval for the `production` environment"><span>Require manual approval for the <code>production</code> environment</span></label></li>
+<li><label><input type="checkbox" data-key="Add a deploy job placeholder, to be filled in when the hosting target is chosen"><span>Add a deploy job placeholder, to be filled in when the hosting target is chosen</span></label></li>
+</ul>
+<h3>Backend Setup</h3>
+<ul class="tasks">
+<li><label><input type="checkbox" data-key="Create a Spring Boot 4 project in Kotlin (Gradle)"><span>Create a Spring Boot 4 project in Kotlin (Gradle)</span></label></li>
+<li><label><input type="checkbox" data-key="Add Spring AI 2, PDFBox, JTokkit, and Bucket4j dependencies"><span>Add Spring AI 2, PDFBox, JTokkit, and Bucket4j dependencies</span></label></li>
+<li><label><input type="checkbox" data-key="Set up Docker Compose with PostgreSQL + pgvector"><span>Set up Docker Compose with PostgreSQL + pgvector</span></label></li>
+<li><label><input type="checkbox" data-key="Enable the pgvector extension and add an HNSW index with cosine distance"><span>Enable the pgvector extension and add an HNSW index with cosine distance</span></label></li>
+<li><label><input type="checkbox" data-key="Configure environment variables for OpenAI, Backblaze, and JWT secrets (no secrets in code)"><span>Configure environment variables for OpenAI, Backblaze, and JWT secrets (no secrets in code)</span></label></li>
+<li><label><input type="checkbox" data-key="Create the Backblaze B2 bucket and configure the S3 client"><span>Create the Backblaze B2 bucket and configure the S3 client</span></label></li>
+<li><label><input type="checkbox" data-key="Add a health endpoint and confirm the app starts in Docker"><span>Add a health endpoint and confirm the app starts in Docker</span></label></li>
+</ul>
+<h3>Frontend Setup</h3>
+<ul class="tasks">
+<li><label><input type="checkbox" data-key="Create the React + TypeScript project with Rspack"><span>Create the React + TypeScript project with Rspack</span></label></li>
+<li><label><input type="checkbox" data-key="Install Tailwind CSS, React Router, TanStack Query, react-markdown, and remark-gfm"><span>Install Tailwind CSS, React Router, TanStack Query, react-markdown, and remark-gfm</span></label></li>
+<li><label><input type="checkbox" data-key="Configure Tailwind through PostCSS and Rspack&#x27;s CSS rules"><span>Configure Tailwind through PostCSS and Rspack&#x27;s CSS rules</span></label></li>
+<li><label><input type="checkbox" data-key="Set the Rspack dev server to port 3000"><span>Set the Rspack dev server to port 3000</span></label></li>
+<li><label><input type="checkbox" data-key="Set up the API client with the base URL from `API_BASE_URL`"><span>Set up the API client with the base URL from <code>API_BASE_URL</code></span></label></li>
+<li><label><input type="checkbox" data-key="Configure CORS on the backend for `localhost:3000`"><span>Configure CORS on the backend for <code>localhost:3000</code></span></label></li>
+</ul>
+<h3>Verification</h3>
+<ul class="tasks">
+<li><label><input type="checkbox" data-key="Push a &quot;hello world&quot; commit to confirm CI runs end to end"><span>Push a &quot;hello world&quot; commit to confirm CI runs end to end</span></label></li>
+<li><label><input type="checkbox" data-key="Confirm a failing test blocks the merge"><span>Confirm a failing test blocks the merge</span></label></li>
+<li><label><input type="checkbox" data-key="Confirm the `main` branch protection rules work as expected"><span>Confirm the <code>main</code> branch protection rules work as expected</span></label></li>
+<li><label><input type="checkbox" data-key="Document the pipeline stages in the project README"><span>Document the pipeline stages in the project README</span></label></li>
+</ul>
+</section>
+<section data-section><h2>Phase 1: Security and tenancy (backend) <span class="badge"></span></h2>
+<ul class="tasks">
+<li><label><input type="checkbox" data-key="Spring Security with JWT register and login"><span>Spring Security with JWT register and login</span></label></li>
+<li><label><input type="checkbox" data-key="Password hashing with BCrypt"><span>Password hashing with BCrypt</span></label></li>
+<li><label><input type="checkbox" data-key="Rate limiting with Bucket4j, returning `429` and `Retry-After`"><span>Rate limiting with Bucket4j, returning <code>429</code> and <code>Retry-After</code></span></label></li>
+<li><label><input type="checkbox" data-key="Workspaces owned by a user, with every query filtered by owner"><span>Workspaces owned by a user, with every query filtered by owner</span></label></li>
+<li><label><input type="checkbox" data-key="Tests proving user A cannot read or search user B&#x27;s workspace or documents"><span>Tests proving user A cannot read or search user B&#x27;s workspace or documents</span></label></li>
+</ul>
+</section>
+<section data-section><h2>Phase 2: Documents and storage (backend) <span class="badge"></span></h2>
+<ul class="tasks">
+<li><label><input type="checkbox" data-key="Generate presigned upload URLs with size and type limits"><span>Generate presigned upload URLs with size and type limits</span></label></li>
+<li><label><input type="checkbox" data-key="Generate presigned download URLs for viewing a PDF at a page"><span>Generate presigned download URLs for viewing a PDF at a page</span></label></li>
+<li><label><input type="checkbox" data-key="Complete endpoint that marks the upload and queues ingestion"><span>Complete endpoint that marks the upload and queues ingestion</span></label></li>
+<li><label><input type="checkbox" data-key="Document status model: `UPLOADED`, `EXTRACTING`, `EMBEDDING`, `READY`, `FAILED`"><span>Document status model: <code>UPLOADED</code>, <code>EXTRACTING</code>, <code>EMBEDDING</code>, <code>READY</code>, <code>FAILED</code></span></label></li>
+<li><label><input type="checkbox" data-key="Documents list endpoint that includes status and failure reason"><span>Documents list endpoint that includes status and failure reason</span></label></li>
+</ul>
+</section>
+<section data-section><h2>Phase 3: Ingestion pipeline (backend) <span class="badge"></span></h2>
+<ul class="tasks">
+<li><label><input type="checkbox" data-key="Run ingestion asynchronously so uploads return right away"><span>Run ingestion asynchronously so uploads return right away</span></label></li>
+<li><label><input type="checkbox" data-key="Extract text page by page with Apache PDFBox, keeping the page number"><span>Extract text page by page with Apache PDFBox, keeping the page number</span></label></li>
+<li><label><input type="checkbox" data-key="Handle scanned or empty pages and corrupt files, and mark them `FAILED` with a reason"><span>Handle scanned or empty pages and corrupt files, and mark them <code>FAILED</code> with a reason</span></label></li>
+<li><label><input type="checkbox" data-key="Count tokens with JTokkit"><span>Count tokens with JTokkit</span></label></li>
+<li><label><input type="checkbox" data-key="Chunk with Spring AI `TokenTextSplitter`, saving the page number, document ID, and workspace ID with each chunk"><span>Chunk with Spring AI <code>TokenTextSplitter</code>, saving the page number, document ID, and workspace ID with each chunk</span></label></li>
+<li><label><input type="checkbox" data-key="Create embeddings with `text-embedding-3-small` in batches"><span>Create embeddings with <code>text-embedding-3-small</code> in batches</span></label></li>
+<li><label><input type="checkbox" data-key="Store vectors in pgvector through Spring AI&#x27;s VectorStore"><span>Store vectors in pgvector through Spring AI&#x27;s VectorStore</span></label></li>
+<li><label><input type="checkbox" data-key="Retry failed embedding calls with backoff"><span>Retry failed embedding calls with backoff</span></label></li>
+</ul>
+</section>
+<section data-section><h2>Phase 4: Search and grounded answers (backend) <span class="badge"></span></h2>
+<ul class="tasks">
+<li><label><input type="checkbox" data-key="Semantic search filtered to one workspace (and the user&#x27;s ownership)"><span>Semantic search filtered to one workspace (and the user&#x27;s ownership)</span></label></li>
+<li><label><input type="checkbox" data-key="Refusal guard: if no chunk meets the threshold, return `refused: true` without calling the model"><span>Refusal guard: if no chunk meets the threshold, return <code>refused: true</code> without calling the model</span></label></li>
+<li><label><input type="checkbox" data-key="Assemble context within a token budget, ranking chunks by score"><span>Assemble context within a token budget, ranking chunks by score</span></label></li>
+<li><label><input type="checkbox" data-key="Add chat history within the budget, trimming the oldest messages first"><span>Add chat history within the budget, trimming the oldest messages first</span></label></li>
+<li><label><input type="checkbox" data-key="Prompt that forbids answers outside the given sources and requires `[n]` citations"><span>Prompt that forbids answers outside the given sources and requires <code>[n]</code> citations</span></label></li>
+<li><label><input type="checkbox" data-key="Use `GPT-4o-mini` through Spring AI `ChatClient`"><span>Use <code>GPT-4o-mini</code> through Spring AI <code>ChatClient</code></span></label></li>
+<li><label><input type="checkbox" data-key="Map `[n]` markers back to citations with document name, page, and excerpt"><span>Map <code>[n]</code> markers back to citations with document name, page, and excerpt</span></label></li>
+<li><label><input type="checkbox" data-key="Chats and messages endpoints with ownership checks"><span>Chats and messages endpoints with ownership checks</span></label></li>
+</ul>
+</section>
+<section data-section><h2>Phase 5: Auth screens (React) <span class="badge"></span></h2>
+<ul class="tasks">
+<li><label><input type="checkbox" data-key="Register and login forms with validation and error messages"><span>Register and login forms with validation and error messages</span></label></li>
+<li><label><input type="checkbox" data-key="Store the session according to the decision above"><span>Store the session according to the decision above</span></label></li>
+<li><label><input type="checkbox" data-key="Protected routes that redirect to login"><span>Protected routes that redirect to login</span></label></li>
+<li><label><input type="checkbox" data-key="Global handling for `401` responses"><span>Global handling for <code>401</code> responses</span></label></li>
+</ul>
+</section>
+<section data-section><h2>Phase 6: Workspaces (React) <span class="badge"></span></h2>
+<ul class="tasks">
+<li><label><input type="checkbox" data-key="Workspace list with empty state"><span>Workspace list with empty state</span></label></li>
+<li><label><input type="checkbox" data-key="Create workspace form"><span>Create workspace form</span></label></li>
+<li><label><input type="checkbox" data-key="Delete workspace with a confirmation step"><span>Delete workspace with a confirmation step</span></label></li>
+<li><label><input type="checkbox" data-key="Workspace page with a documents panel and a chats panel"><span>Workspace page with a documents panel and a chats panel</span></label></li>
+</ul>
+</section>
+<section data-section><h2>Phase 7: Documents (React) <span class="badge"></span></h2>
+<ul class="tasks">
+<li><label><input type="checkbox" data-key="File picker and drag-and-drop, limited to PDFs"><span>File picker and drag-and-drop, limited to PDFs</span></label></li>
+<li><label><input type="checkbox" data-key="Client-side size check that matches the backend limit"><span>Client-side size check that matches the backend limit</span></label></li>
+<li><label><input type="checkbox" data-key="Upload with progress to the presigned URL"><span>Upload with progress to the presigned URL</span></label></li>
+<li><label><input type="checkbox" data-key="Call the complete endpoint after upload"><span>Call the complete endpoint after upload</span></label></li>
+<li><label><input type="checkbox" data-key="Poll status with badges for each state, stopping at `READY` or `FAILED`"><span>Poll status with badges for each state, stopping at <code>READY</code> or <code>FAILED</code></span></label></li>
+<li><label><input type="checkbox" data-key="Show the failure reason on `FAILED` documents"><span>Show the failure reason on <code>FAILED</code> documents</span></label></li>
+</ul>
+</section>
+<section data-section><h2>Phase 8: Chat (React) <span class="badge"></span></h2>
+<ul class="tasks">
+<li><label><input type="checkbox" data-key="Chat list and new chat creation"><span>Chat list and new chat creation</span></label></li>
+<li><label><input type="checkbox" data-key="Message thread with auto-scroll"><span>Message thread with auto-scroll</span></label></li>
+<li><label><input type="checkbox" data-key="Question input that sends on Enter and disables while pending"><span>Question input that sends on Enter and disables while pending</span></label></li>
+<li><label><input type="checkbox" data-key="Loading indicator for pending answers"><span>Loading indicator for pending answers</span></label></li>
+<li><label><input type="checkbox" data-key="Render answers as Markdown without raw HTML"><span>Render answers as Markdown without raw HTML</span></label></li>
+<li><label><input type="checkbox" data-key="Turn `[n]` markers into clickable citation chips with document and page" checked><span>Turn <code>[n]</code> markers into clickable citation chips with document and page</span></label></li>
+<li><label><input type="checkbox" data-key="Refusal card for `refused: true`, with no answer text shown"><span>Refusal card for <code>refused: true</code>, with no answer text shown</span></label></li>
+</ul>
+</section>
+<section data-section><h2>Phase 9: Sources (React) <span class="badge"></span></h2>
+<ul class="tasks">
+<li><label><input type="checkbox" data-key="Source panel showing the excerpt, document name, and page"><span>Source panel showing the excerpt, document name, and page</span></label></li>
+<li><label><input type="checkbox" data-key="&quot;Open page N&quot; link that opens the PDF at that page using a fresh presigned URL"><span>&quot;Open page N&quot; link that opens the PDF at that page using a fresh presigned URL</span></label></li>
+<li><label><input type="checkbox" data-key="Close and keyboard navigation for the panel"><span>Close and keyboard navigation for the panel</span></label></li>
+</ul>
+</section>
+<section data-section><h2>Phase 10: Errors, polish, and accessibility (React) <span class="badge"></span></h2>
+<ul class="tasks">
+<li><label><input type="checkbox" data-key="`429` message with a countdown from `Retry-After`"><span><code>429</code> message with a countdown from <code>Retry-After</code></span></label></li>
+<li><label><input type="checkbox" data-key="Clear messages for `413` and `415` on upload"><span>Clear messages for <code>413</code> and <code>415</code> on upload</span></label></li>
+<li><label><input type="checkbox" data-key="Retry button for network failures"><span>Retry button for network failures</span></label></li>
+<li><label><input type="checkbox" data-key="Empty states for workspaces, documents, and chats"><span>Empty states for workspaces, documents, and chats</span></label></li>
+<li><label><input type="checkbox" data-key="Responsive layout for mobile"><span>Responsive layout for mobile</span></label></li>
+<li><label><input type="checkbox" data-key="Keyboard navigation and focus styles"><span>Keyboard navigation and focus styles</span></label></li>
+<li><label><input type="checkbox" data-key="Accessible labels on buttons, inputs, and citation chips"><span>Accessible labels on buttons, inputs, and citation chips</span></label></li>
+</ul>
+</section>
+<section data-section><h2>Phase 11: Testing and delivery <span class="badge"></span></h2>
+<ul class="tasks">
+<li><label><input type="checkbox" data-key="Backend unit tests for chunking, the refusal guard, and token budgeting"><span>Backend unit tests for chunking, the refusal guard, and token budgeting</span></label></li>
+<li><label><input type="checkbox" data-key="Backend integration tests with a pgvector Testcontainer"><span>Backend integration tests with a pgvector Testcontainer</span></label></li>
+<li><label><input type="checkbox" data-key="Tenant isolation tests (user A cannot access user B&#x27;s data)"><span>Tenant isolation tests (user A cannot access user B&#x27;s data)</span></label></li>
+<li><label><input type="checkbox" data-key="Frontend tests for the upload flow and the refusal state"><span>Frontend tests for the upload flow and the refusal state</span></label></li>
+<li><label><input type="checkbox" data-key="Dockerize the backend and the frontend"><span>Dockerize the backend and the frontend</span></label></li>
+<li><label><input type="checkbox" data-key="Update both READMEs with run instructions and screenshots"><span>Update both READMEs with run instructions and screenshots</span></label></li>
+</ul>
+</section>
+</div>
+<script>
+const KEY = 'answering-books-checklist-v1';
+let state = {};
+try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { state = {}; }
+const boxes = [...document.querySelectorAll('input[type=checkbox][data-key]')];
+boxes.forEach(b => {
+  const k = b.dataset.key;
+  if (k in state) b.checked = !!state[k];
+  b.addEventListener('change', () => {
+    state[k] = b.checked;
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+    update();
+  });
+});
+function update() {
+  const done = boxes.filter(b => b.checked).length;
+  document.getElementById('count').textContent = done + ' / ' + boxes.length + ' done';
+  document.getElementById('bar').style.width = (boxes.length ? (done / boxes.length) * 100 : 0) + '%';
+  document.querySelectorAll('section[data-section]').forEach(sec => {
+    const bs = sec.querySelectorAll('input[data-key]');
+    const d = [...bs].filter(b => b.checked).length;
+    sec.querySelector('.badge').textContent = d + ' / ' + bs.length;
+  });
+}
+update();
+</script>
+</body>
+</html>
