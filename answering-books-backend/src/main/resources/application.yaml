@@ -1,3 +1,6 @@
 spring:
   application:
     name: answering-books-backend
+
+server:
+  port:8084
