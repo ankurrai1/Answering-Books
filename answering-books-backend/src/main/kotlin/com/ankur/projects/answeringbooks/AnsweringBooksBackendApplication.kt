@@ -1,4 +1,4 @@
-package com.ankur.projects.answering_books
+package com.ankur.projects.answeringbooks
 
 import org.springframework.boot.autoconfigure.SpringBootApplication
 import org.springframework.boot.runApplication
@@ -7,5 +7,5 @@ import org.springframework.boot.runApplication
 class AnsweringBooksBackendApplication
 
 fun main(args: Array<String>) {
-	runApplication<AnsweringBooksBackendApplication>(*args)
+    runApplication<AnsweringBooksBackendApplication>(*args)
 }
