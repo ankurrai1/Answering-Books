@@ -1,0 +1,29 @@
+{
+  "skills": {
+    "rspack-best-practices": {
+      "commit": "0d363c333959d2aefd6a9bdbd04f73353c7a753c",
+      "computedHash": "8f25af95688124fef40d61d07d5173b0fbcc8df1e8af16106a156e681ec5bcf9",
+      "installMode": "copy",
+      "skillPath": "skills/rspack-best-practices/SKILL.md",
+      "source": "rstackjs/agent-skills",
+      "sourceType": "github"
+    },
+    "rstest-best-practices": {
+      "commit": "0d363c333959d2aefd6a9bdbd04f73353c7a753c",
+      "computedHash": "f36e4270323b9dd7153d59040354fd2feb13c3fb59eac5a3e572fe04fdff8ffd",
+      "installMode": "copy",
+      "skillPath": "skills/rstest-best-practices/SKILL.md",
+      "source": "rstackjs/agent-skills",
+      "sourceType": "github"
+    },
+    "vercel-react-best-practices": {
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "computedHash": "5b2570ca07db182833ba721f0f2c4482370a91a2d4b494050c3388fb8efe6a05",
+      "installMode": "copy",
+      "skillPath": "skills/react-best-practices/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
