@@ -2,5 +2,15 @@ spring:
   application:
     name: answering-books-backend
 
-server:
-  port:8084
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate      # Hibernate checks the schema but never changes it
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
