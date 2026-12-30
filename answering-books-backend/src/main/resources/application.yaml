@@ -1,6 +1,8 @@
 spring:
   application:
     name: answering-books-backend
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
 
   jpa:
     open-in-view: false
@@ -14,3 +16,6 @@ spring:
   flyway:
     enabled: true
     locations: classpath:db/migration
+
+server:
+  port: 8084
